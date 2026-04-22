@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mohd. Arshad | Portfolio</title>
+    <meta name="description"
+        content="Professional portfolio of Mohd. Arshad, a Computer Science & Engineering student at MIET Jammu.">
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-color: #050810;
+            --card-bg: #0f172a;
+            --accent-color: #3b82f6;
+            --accent-glow: rgba(59, 130, 246, 0.5);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --border-color: rgba(255, 255, 255, 0.1);
+            --gradient: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Background Elements */
+        .bg-glow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background:
+                radial-gradient(circle at 10% 20%, rgba(59, 130, 246, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 90% 80%, rgba(37, 99, 235, 0.05) 0%, transparent 50%);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Section Styling */
+        section {
+            margin-bottom: 4rem;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: var(--transition);
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: var(--accent-color);
+        }
+
+        h2::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border-color);
+        }
+
+        /* Hero Section */
+        header {
+            padding: 4rem 0;
+            text-align: center;
+            animation: fadeIn 1s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .profile-img {
+            width: 120px;
+            height: 120px;
+            background: var(--gradient);
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            font-weight: 700;
+            color: white;
+            box-shadow: 0 0 20px var(--accent-glow);
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(to right, #fff, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .institution {
+            color: var(--accent-color);
+            font-weight: 600;
+            margin-top: 0.5rem;
+            display: block;
+        }
+
+        .naac-badge {
+            display: inline-block;
+            font-size: 0.75rem;
+            padding: 0.2rem 0.6rem;
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid var(--accent-color);
+            border-radius: 20px;
+            margin-top: 0.5rem;
+        }
+
+        /* Profile Card */
+        .bio-card {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 1.5rem;
+            border: 1px solid var(--border-color);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .bio-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--gradient);
+        }
+
+        /* Education Grid */
+        .education-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .edu-item {
+            display: flex;
+            gap: 1.5rem;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 1rem;
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+
+        .edu-item:hover {
+            border-color: var(--accent-color);
+            transform: translateX(10px);
+        }
+
+        .edu-icon {
+            font-size: 1.5rem;
+            color: var(--accent-color);
+            margin-top: 0.25rem;
+        }
+
+        .edu-details h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .edu-details p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .edu-year {
+            font-size: 0.85rem;
+            color: var(--accent-color);
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        /* Skills Grid */
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .skill-tag {
+            padding: 0.6rem 1.2rem;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .skill-tag:hover {
+            background: var(--accent-color);
+            color: white;
+            border-color: var(--accent-color);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px var(--accent-glow);
+        }
+
+        .skill-tag i {
+            font-size: 1.1rem;
+        }
+
+        /* Achievements */
+        .achievement-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .achievement-card {
+            padding: 1.5rem;
+            background: var(--card-bg);
+            border-radius: 1rem;
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+
+        .achievement-card:hover {
+            border-color: var(--accent-color);
+            transform: translateY(-5px);
+        }
+
+        .achievement-card i {
+            font-size: 2rem;
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .achievement-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .achievement-card p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        /* Contact Section */
+        .contact-box {
+            text-align: center;
+            padding: 3rem;
+            background: var(--gradient);
+            border-radius: 1.5rem;
+            color: white;
+        }
+
+        .contact-box h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .email-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.2rem;
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            backdrop-filter: blur(5px);
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .email-link:hover {
+            background: white;
+            color: var(--accent-color);
+            transform: scale(1.05);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem 0;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+
+            .container {
+                padding: 1.5rem;
+            }
+
+            .profile-img {
+                width: 100px;
+                height: 100px;
+                font-size: 2.5rem;
+            }
+
+            .edu-item {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bg-glow"></div>
+
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="profile-img">MA</div>
+            <h1>Mohd. Arshad</h1>
+            <p class="subtitle">
+                Computer Science & Engineering Student
+                <span class="institution">Model Institute of Engineering & Technology, Jammu</span>
+                <span class="naac-badge">Accredited by NAAC with "A" Grade</span>
+            </p>
+        </header>
+
+        <!-- Profile Section -->
+        <section id="profile">
+            <h2><i class="fas fa-user-circle"></i> Profile</h2>
+            <div class="bio-card">
+                <p>Passionate Computer Science student with a strong foundation in problem-solving and software
+                    development. Dedicated to learning emerging technologies and applying technical skills to build
+                    efficient, scalable solutions for real-world challenges.</p>
+            </div>
+        </section>
+
+        <!-- Education Section -->
+        <section id="education">
+            <h2><i class="fas fa-graduation-cap"></i> Education</h2>
+            <div class="education-list">
+                <div class="edu-item">
+                    <div class="edu-icon"><i class="fas fa-university"></i></div>
+                    <div class="edu-details">
+                        <span class="edu-year">2025 - 2029</span>
+                        <h3>B.Tech in Computer Science & Engineering</h3>
+                        <p>Model Institute of Engineering & Technology (Autonomous), Jammu</p>
+                        <p>Affiliated to the University of Jammu</p>
+                    </div>
+                </div>
+                <div class="edu-item">
+                    <div class="edu-icon"><i class="fas fa-school"></i></div>
+                    <div class="edu-details">
+                        <span class="edu-year">2024 - 2025</span>
+                        <h3>Higher Secondary Education (12th Grade)</h3>
+                        <p>JKBOSE (Jammu & Kashmir Board of School Education)</p>
+                        <p>Major: Physics, Chemistry, Mathematics</p>
+                    </div>
+                </div>
+                <div class="edu-item">
+                    <div class="edu-icon"><i class="fas fa-book"></i></div>
+                    <div class="edu-details">
+                        <span class="edu-year">2022 - 2023</span>
+                        <h3>Secondary Education (10th Grade)</h3>
+                        <p>JKBOSE (Jammu & Kashmir Board of School Education)</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills">
+            <h2><i class="fas fa-code"></i> Technical Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-tag"><i class="fab fa-python" style="color: #3776ab;"></i> Python</div>
+                <div class="skill-tag"><i class="fas fa-code" style="color: #00599c;"></i> C++</div>
+                <div class="skill-tag"><i class="fab fa-java" style="color: #f89820;"></i> Java</div>
+                <div class="skill-tag"><i class="fab fa-html5" style="color: #e34c26;"></i> HTML5</div>
+                <div class="skill-tag"><i class="fab fa-css3-alt" style="color: #264de4;"></i> CSS3</div>
+                <div class="skill-tag"><i class="fas fa-database" style="color: #4479a1;"></i> DBMS</div>
+                <div class="skill-tag"><i class="fas fa-microchip" style="color: #61dbfb;"></i> Data Structures</div>
+                <div class="skill-tag"><i class="fas fa-terminal"></i> Problem Solving</div>
+            </div>
+        </section>
+
+        <!-- Achievements Section -->
+        <section id="achievements">
+            <h2><i class="fas fa-trophy"></i> Achievements</h2>
+            <div class="achievement-grid">
+                <div class="achievement-card">
+                    <i class="fas fa-laptop-code"></i>
+                    <h3>Hackathon Finalist</h3>
+                    <p>Recognized for developing an innovative solution in a regional inter-college coding competition.
+                    </p>
+                </div>
+                <div class="achievement-card">
+                    <i class="fas fa-certificate"></i>
+                    <h3>Certified Programmer</h3>
+                    <p>Successfully completed advanced certifications in C++ and Python through recognized platforms.
+                    </p>
+                </div>
+                <div class="achievement-card">
+                    <i class="fas fa-star"></i>
+                    <h3>Academic Excellence</h3>
+                    <p>Consistently maintained a high academic rank throughout secondary and higher secondary education.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact">
+            <h2><i class="fas fa-envelope"></i> Get In Touch</h2>
+            <div class="contact-box">
+                <h3>Let's connect!</h3>
+                <p style="margin-bottom: 2rem; opacity: 0.9;">I am always open to discussing new projects, creative
+                    ideas or opportunities to be part of your visions.</p>
+                <a href="mailto:2025a1r151@mietjammu.in" class="email-link">
+                    <i class="fas fa-paper-plane"></i>
+                    2025a1r151@mietjammu.in
+                </a>
+            </div>
+        </section>
+
+        <footer>
+            <p>&copy; 2024 Mohd. Arshad. Built with passion & code.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+
+</html>
